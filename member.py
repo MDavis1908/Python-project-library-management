@@ -1,4 +1,4 @@
-from book.py import Book
+from book import Book
 
 
 # Define Member class
