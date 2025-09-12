@@ -11,6 +11,12 @@ class Member:
         self.ID = ID
         self.currentBooks = []
 
+    def member_info(self):
+        return (
+            f"{self.firstName} {self.lastName}, born {self.dob}, ID {self.ID}"
+            f" Books on loan {self.currentBooks}"
+        )
+
     # Return a copy of the currentBooks list
     def check_list(self):
         return ", ".join(book.title for book in self.currentBooks)
