@@ -1,1 +1,28 @@
-#!/usr/bin/env python3
+from book.py import Book
+
+
+# Define Member class
+class Member:
+    # Constructor
+    def __init__(self, firstName, lastName, dob, ID):
+        self.firstName = firstName
+        self.lastName = lastName
+        self.dob = dob
+        self.ID = ID
+        self.currentBooks = []
+
+    # Return a copy of the currentBooks list
+    def check_list(self):
+        return ", ".join(book.title for book in self.currentBooks)
+
+    # Check if book is available, add to currentBooks, amend book availability
+    def borrow_book(self, book):
+        if book.isAvailable:
+            self.currentBooks.append(book)
+        book.isAvailable = False
+
+    # Check Member owns book, remove from currentBooks, amend book availability
+    def return_book(self, book):
+        if book in self.currentBooks:
+            self.currentBooks.remove(book)
+            book.isAvailable = True
