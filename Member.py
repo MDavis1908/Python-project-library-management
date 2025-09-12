@@ -19,7 +19,7 @@ class Member:
     def borrow_book(self, book):
         if book.isAvailable:
             self.currentBooks.append(book)
-        book.isAvailable = False
+            book.isAvailable = False
 
     # Check Member owns book, remove from currentBooks, amend book availability
     def return_book(self, book):
