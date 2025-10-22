@@ -1,9 +1,10 @@
 class Book:
-    def __init__(self, title, author, year, isAvailable):
+    def __init__(self, title, author, year, isAvailable, borrower):
         self.title = title
         self.author = author
         self.year = year
         self.isAvailable = isAvailable
+        self.borrower = borrower
 
     def show_info(self):
         return (
